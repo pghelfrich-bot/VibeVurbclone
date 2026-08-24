@@ -1,0 +1,20 @@
+{
+  "name": "vibecurb-cli",
+  "version": "1.0.0",
+  "description": "Anti-slop design engine",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "vibecurb-cli": "./index.js",
+    "vibecurb": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "skills"
+  ],
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "inquirer": "^9.2.12",
+    "ora": "^7.0.1"
+  }
+}
