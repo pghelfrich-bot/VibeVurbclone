@@ -1,0 +1,86 @@
+<title>__DECK_TITLE__</title>
+<!--
+  Slidesmith deck engine — the shared substrate.
+  HOW TO USE:
+    1. Set a real <title> (the artifact/tab name).
+    2. Define your design tokens in :root (palette + fonts, from Phase 4).
+    3. Replace __SLIDES__ with your <section class="slide">…</section> blocks.
+    4. Author each slide's inner layout per references/archetypes.md.
+  The stage is a fixed 960×540 canvas scaled to fit any viewport, so you can
+  position elements in absolute px and they stay put. Publishes self-contained.
+-->
+<style>
+  :root{
+    /* --- DESIGN TOKENS: overwrite these per deck (Phase 4) --- */
+    --bg:#0a0f14;           /* base ground — pick a hue-biased neutral, not #000 */
+    --ink:#ffffff;          /* primary text */
+    --ink-soft:#d7e0e8;     /* secondary text */
+    --accent:#e2b04a;       /* ONE subject accent */
+    --panel:rgba(10,22,38,.5);
+    --line:rgba(255,255,255,.5);
+    --font-display:'Times New Roman', Georgia, serif;  /* swap for the subject */
+    --font-body:'Times New Roman', Georgia, serif;
+    --font-ui:system-ui, sans-serif;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ height:100%; background:#000; overflow:hidden; font-family:var(--font-body); }
+  #stagewrap{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
+  #stage{ position:relative; width:960px; height:540px; transform-origin:center center;
+    background:var(--bg); box-shadow:0 24px 90px rgba(0,0,0,.65); overflow:hidden; }
+  .slide{ position:absolute; inset:0; display:none; color:var(--ink); background:var(--bg); }
+  .slide.active{ display:block; }
+  /* optional hairline frame — delete if the design doesn't want it */
+  .slide.framed::after{ content:""; position:absolute; inset:11px; border:1.4px solid var(--line); pointer-events:none; }
+  /* text legibility over photos */
+  .shadowed{ text-shadow:0 1px 4px rgba(0,0,0,.6); }
+  /* --- HUD / navigation (leave as-is) --- */
+  #hud{ position:fixed; bottom:14px; left:50%; transform:translateX(-50%); display:flex; gap:14px;
+    align-items:center; font-family:var(--font-ui); font-size:13px; color:#cbd5e1;
+    background:rgba(15,23,42,.72); padding:8px 14px; border-radius:999px; backdrop-filter:blur(8px);
+    user-select:none; z-index:100; transition:opacity .35s; }
+  #hud button{ all:unset; cursor:pointer; padding:2px 8px; border-radius:6px; color:#e2e8f0; }
+  #hud button:hover{ background:rgba(255,255,255,.12); }
+  #count{ min-width:56px; text-align:center; font-variant-numeric:tabular-nums; }
+  #hint{ position:fixed; top:14px; left:50%; transform:translateX(-50%); font-family:var(--font-ui);
+    font-size:12px; color:#cbd5e1; background:rgba(15,23,42,.6); padding:6px 12px; border-radius:999px;
+    z-index:100; transition:opacity .5s; }
+  #progress{ position:fixed; top:0; left:0; height:3px; background:var(--accent); z-index:200; transition:width .25s ease; }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
+</style>
+
+<div id="progress"></div>
+<div id="hint">← / → or Space · F fullscreen</div>
+<div id="stagewrap"><div id="stage">
+__SLIDES__
+</div></div>
+<div id="hud">
+  <button id="prev">‹ Prev</button><span id="count">1 / 1</span>
+  <button id="next">Next ›</button><button id="fs">⛶</button>
+</div>
+<script>
+  const stage=document.getElementById('stage');
+  const slides=[...document.querySelectorAll('.slide')];
+  const N=slides.length; let cur=0;
+  const countEl=document.getElementById('count'), prog=document.getElementById('progress');
+  function fit(){ stage.style.transform=`scale(${Math.min(innerWidth/960, innerHeight/540)})`; }
+  function show(i){ cur=Math.max(0,Math.min(N-1,i));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+    countEl.textContent=`${cur+1} / ${N}`; prog.style.width=((cur+1)/N*100)+'%';
+    try{location.hash=cur+1;}catch(e){} }
+  const next=()=>show(cur+1), prev=()=>show(cur-1);
+  document.getElementById('next').onclick=next;
+  document.getElementById('prev').onclick=prev;
+  document.getElementById('fs').onclick=()=>{ if(!document.fullscreenElement)document.documentElement.requestFullscreen(); else document.exitFullscreen(); };
+  addEventListener('keydown',e=>{
+    if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();next();}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}
+    else if(e.key==='Home')show(0); else if(e.key==='End')show(N-1);
+    else if(e.key==='f'||e.key==='F')document.getElementById('fs').click(); });
+  stage.addEventListener('click',e=>{ (e.clientX/innerWidth>0.5?next:prev)(); });
+  addEventListener('resize',fit);
+  setTimeout(()=>{const h=document.getElementById('hint'); if(h)h.style.opacity=0;},4500);
+  const hud=document.getElementById('hud'); let ht;
+  function poke(){ hud.style.opacity=.9; clearTimeout(ht); ht=setTimeout(()=>hud.style.opacity=0,2200);}
+  addEventListener('mousemove',poke); poke();
+  fit(); show((parseInt((location.hash||'').replace('#',''))||1)-1);
+</script>
