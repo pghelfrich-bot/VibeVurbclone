@@ -161,6 +161,10 @@ If motion is wanted, keep it to per-slide *build* and *transition*: a staggered 
 - Nothing overflows the 960×540 stage or collides with the frame/HUD.
 - Text is legible over its ground (add a scrim if a photo fights it).
 - One focal point actually reads; the eye lands where intended.
+- **Portrait/mobile:** the engine ships a `viewport` meta tag so the stage scales to
+  device width — never omit it, or phones lay the deck out at ~980px and clip it.
+  Render once at a phone size (e.g. 412×915) to confirm the slide fills the width and
+  letterboxes cleanly top/bottom, rather than floating tiny and clipped.
 
 ### Fidelity Diff (the anti-"doesn't match my outline" pass)
 - Every source point is present, in the author's order.
