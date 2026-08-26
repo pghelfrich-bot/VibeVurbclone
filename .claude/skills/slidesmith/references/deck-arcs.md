@@ -5,9 +5,14 @@ between their sections, a synthesis, a close. **The author's structure always ov
 arc.** Use these as scaffolding, then delete any beat the content doesn't earn.
 
 ## Lecture / teaching
-`Opener → Hook (why care) → Objectives → [per section: Divider → Concept → Evidence/Stat → Example/Figure] → Synthesis → Recap / Questions`
-- Students need scaffolding: state objectives, define terms on first use, end sections with a takeaway line.
-- One concept per slide; a worked example or figure after each abstract point.
+`Opener → Hook (why care) → Roadmap → [per section: Divider → Concept → Evidence/Stat → Example/Figure, with a Question transition into each new section] → Key takeaways → Questions`
+- Students need scaffolding: a **roadmap** slide early (the 3–4 movements as a numbered
+  itinerary), define terms on first use, end sections with a spoken-aloud takeaway line,
+  and a **key-takeaways** slide before the close (see `handmade.md`).
+- Pace with **question transition slides** — the actual question a student would ask next —
+  at each major hinge.
+- One concept per slide; a worked example or figure after each abstract point. Bold the one
+  key idea per slide so it is scannable.
 
 ## Pitch
 `Opener → Problem → Stakes (cost of the problem) → Solution → How it works → Proof / traction → Market → Business model → Team → The Ask`

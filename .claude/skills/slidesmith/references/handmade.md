@@ -63,6 +63,26 @@ A flow connector, when one genuinely helps, is just a glyph between blocks:
 Per-slide background crop (variety from one photo): give each `<section>` a `data-pos`
 (`"center 30%"`, `"left 45%"`, …) and `s.style.backgroundPosition = s.dataset.pos`.
 
+## Copy & emphasis
+- **No em dashes.** The `—` used to join clauses reads as an AI tell. Rewrite: a period
+  ("Some cuckoos even warm the egg. A reflex older than sight."), a colon (for a list or
+  definition), a comma, or parentheses. Rework the sentence rather than swapping one dash
+  for another. Keep en dashes in number ranges (`30–40`, `2–4`, `38–65%`) — not the tell.
+- **Bold = the key idea.** Use **bold** as the one consistent "this matters" marker, about
+  one idea per slide, on the term or figure a student should carry out. Reserve it; bold
+  everywhere means nothing. This is the deck's emphasis convention — do not also add a
+  colour accent for the same job (that becomes the accent-on-everything tell).
+- **Talk to the room.** Contractions, direct address, a question, a wry aside. The line at
+  the bottom of a content slide is the one sentence you'd say out loud, not a label.
+
+## Bookend the deck
+- **Roadmap, early.** Right after the hook, one slide that names the deck's 3–4 movements
+  as a plain numbered itinerary (bold the key phrase of each leg) with a one-line framing.
+  It orients students and its numbers can echo the section dividers.
+- **Key takeaways, at the end.** Before the closer, one slide with the 3–4 things to
+  remember, each a single line with its key concept in bold. Then a minimal closer
+  (the thesis as a quiet line, a big "Questions?").
+
 ## Question transition slides (pacing)
 Between major sections, drop in a **full-screen question** — the actual question a student
 would ask next ("If a parasite's egg is this costly… why don't hosts just throw it out?").

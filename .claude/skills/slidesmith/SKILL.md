@@ -178,6 +178,8 @@ If motion is wanted, keep it to per-slide *build* and *transition*: a staggered 
 - No adjacent slides share a layout; breaths are present.
 - **None of these slop patterns appear:** title-plus-bullets on every slide · a wall of 6+ bullets · body text shrunk to fit · clip-art or emoji icons · three equal cards · the same outlined rounded-rectangle "card" repeated as the container across slides · everything centered every slide · reading a source paragraph verbatim onto a slide · a decorative background that says nothing about the subject.
 - **No *system* tells** (the handmade check): an ALL-CAPS eyebrow label on every slide · a bold "takeaway" bar pinned to every bottom · a progress bar or persistent nav pill · one accent colour applied to bullets + numbers + rules alike · neat centred columns slide after slide. These repeating elements are what read as machine-made — see `references/handmade.md`.
+- **No em dashes** in the prose. The em dash (`—`) used as a sentence connector is now a widely-recognized AI tell; replace it with a period, comma, colon, or parentheses (rework the sentence, don't just swap punctuation). En dashes in number ranges (`30–40`, `38–65%`) are fine — those are not the tell.
+- **Emphasis means something.** Use **bold** as the one consistent marker of the key idea/term on a slide, applied with discipline (roughly one idea per slide) so a student can scan for it. Bold on every other word makes bold meaningless.
 
 ### Content Diff
 - No placeholder text, no AI clichés ("Elevate", "Seamless", "Unleash", "Delve").
