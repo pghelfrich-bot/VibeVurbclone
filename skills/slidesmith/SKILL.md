@@ -14,6 +14,8 @@ description: Awwwards-tier slide deck pipeline. Builds beautiful, non-formulaic 
 
 **Why decks come out formulaic (the failure this skill exists to prevent):** the model reaches for one default layout — a title with a bulleted list — and repeats it on every slide, loosely paraphrasing the source instead of honoring the author's actual structure and emphasis. Two disciplines fix that: **archetype variety** (Phase 3) and **outline fidelity** (Phase 1). Do not skip either.
 
+**The aesthetic default is *handmade*, not templated.** The deepest slop tell is not any one slide — it's the *system*: the same eyebrow label, bottom takeaway bar, progress bar, and single accent colour repeating on every slide. Real decks have no such scaffolding; each slide is composed by hand. So the default look is **white serif on photography, image-led, with hand-drawn arrows, tilted labels, and a conversational voice — and none of the template chrome.** Read **`references/handmade.md`** and build on the handmade `scripts/deck_engine.html`. Use the gridded archetypes only for decks that explicitly want a formal/corporate restraint.
+
 ```
 OUTLINE/BRIEF IN
   └─ Phase 1: Outline Read      (honor the author's structure; one idea → one slide)
@@ -174,7 +176,8 @@ If motion is wanted, keep it to per-slide *build* and *transition*: a staggered 
 
 ### Rhythm & Anti-Slop Diff
 - No adjacent slides share a layout; breaths are present.
-- **None of these slop patterns appear:** title-plus-bullets on every slide · a wall of 6+ bullets · body text shrunk to fit · clip-art or emoji icons · three equal cards · **the same outlined rounded-rectangle "card" repeated as the container across slides** (structure with whitespace + hairlines instead) · everything centered every slide · reading a source paragraph verbatim onto a slide · a decorative background that says nothing about the subject.
+- **None of these slop patterns appear:** title-plus-bullets on every slide · a wall of 6+ bullets · body text shrunk to fit · clip-art or emoji icons · three equal cards · the same outlined rounded-rectangle "card" repeated as the container across slides · everything centered every slide · reading a source paragraph verbatim onto a slide · a decorative background that says nothing about the subject.
+- **No *system* tells** (the handmade check): an ALL-CAPS eyebrow label on every slide · a bold "takeaway" bar pinned to every bottom · a progress bar or persistent nav pill · one accent colour applied to bullets + numbers + rules alike · neat centred columns slide after slide. These repeating elements are what read as machine-made — see `references/handmade.md`.
 
 ### Content Diff
 - No placeholder text, no AI clichés ("Elevate", "Seamless", "Unleash", "Delve").
@@ -193,11 +196,13 @@ Fix every FAIL, re-render, re-check. Then publish as an Artifact and hand over t
 > **Design from the subject.** The distinctive look comes from the subject's own world, not a template.
 > **Show, don't tell.** A figure, a number, a diagram beats a sentence describing it.
 > **Structure with space, not boxes.** Whitespace, a hairline rule, and type hierarchy separate content; a repeated bordered card is the slop tell. Borders are earned, not the default.
+> **Escape the template.** The system is the slop — drop the eyebrows, the bottom bar, the progress chrome, the accent-on-everything. Default to a handmade look: white serif on photography, image-led, hand-drawn marks, tilted labels, a conversational voice, each slide composed by hand (`references/handmade.md`).
 > **Vary the rhythm.** Alternate archetype, density, and scale. Kill the third list.
 > **QA by eye.** Render every slide and look. The collision you didn't see is the one the audience will.
 
 ## Bundled resources
-- `references/archetypes.md` — full CSS blueprint for each slide archetype. Read in Phase 4.
+- `references/handmade.md` — **the default aesthetic**: white serif on photography, hand-drawn marks, tilted labels, no template chrome. Read in Phase 4 before composing.
+- `references/archetypes.md` — gridded blueprints for a formal/corporate deck that wants restraint. Read in Phase 4.
 - `references/deck-arcs.md` — expanded arc templates per deck type. Read in Phase 2 if the deck type is unusual.
 - `scripts/deck_engine.html` — the 16:9 stage + navigation shell. Copy and fill.
 - `scripts/shoot.sh` — headless-Chromium screenshotter for Phase 5 QA.

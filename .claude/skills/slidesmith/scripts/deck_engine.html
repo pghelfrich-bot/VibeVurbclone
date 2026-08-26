@@ -1,87 +1,77 @@
 <title>__DECK_TITLE__</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!--
-  Slidesmith deck engine — the shared substrate.
+  Slidesmith deck engine — HANDMADE default (see references/handmade.md).
+  White serif on photography, hand-drawn marks, no template chrome.
   HOW TO USE:
-    1. Set a real <title> (the artifact/tab name).
-    2. Define your design tokens in :root (palette + fonts, from Phase 4).
-    3. Replace __SLIDES__ with your <section class="slide">…</section> blocks.
-    4. Author each slide's inner layout per references/archetypes.md.
-  The stage is a fixed 960×540 canvas scaled to fit any viewport, so you can
-  position elements in absolute px and they stay put. Publishes self-contained.
+    1. Set a real <title>.
+    2. Set --font and a bright photo background on .slide (or per-slide, see below).
+    3. Replace __SLIDES__ with <section class="slide" data-pos="center 40%">…</section>.
+       Give each slide a data-pos so the one photo crops differently slide to slide.
+    4. Compose each slide by hand: .t (serif, any size), .lab (tilted label),
+       .hand (note by an arrow), .framed-photo / .bleed (image), .ghost (divider numeral),
+       and hand-drawn arrows/rules via the #rough filter. No eyebrows, no bottom-bar,
+       no accent-on-everything. Colour comes from the images.
+  For a deliberately formal/gridded deck instead, see references/archetypes.md.
 -->
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter></defs></svg>
 <style>
   :root{
-    /* --- DESIGN TOKENS: overwrite these per deck (Phase 4) --- */
-    --bg:#0a0f14;           /* base ground — pick a hue-biased neutral, not #000 */
-    --ink:#ffffff;          /* primary text */
-    --ink-soft:#d7e0e8;     /* secondary text */
-    --accent:#e2b04a;       /* ONE subject accent */
-    --panel:rgba(10,22,38,.5);
-    --line:rgba(255,255,255,.5);
-    --font-display:'Times New Roman', Georgia, serif;  /* swap for the subject */
-    --font-body:'Times New Roman', Georgia, serif;
-    --font-ui:system-ui, sans-serif;
+    --font:"Times New Roman", Georgia, serif;   /* one serif — swap for the subject's face */
+    --frame:rgba(255,255,255,.7);               /* the thin slide frame */
+    /* NO accent token on purpose: colour comes from the photography, not the UI. */
   }
   *{ margin:0; padding:0; box-sizing:border-box; }
-  html,body{ height:100%; background:#000; overflow:hidden; font-family:var(--font-body); }
-  #stagewrap{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
-  #stage{ position:relative; width:960px; height:540px; transform-origin:center center;
-    background:var(--bg); box-shadow:0 24px 90px rgba(0,0,0,.65); overflow:hidden; }
-  .slide{ position:absolute; inset:0; display:none; color:var(--ink); background:var(--bg); }
+  html,body{ height:100%; background:#000; overflow:hidden; font-family:var(--font); }
+  #wrap{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
+  #stage{ position:relative; width:960px; height:540px; transform-origin:center;
+    background:#0a1a2a; box-shadow:0 24px 90px rgba(0,0,0,.65); overflow:hidden; }
+  .slide{ position:absolute; inset:0; display:none; color:#fff;
+    /* a BRIGHT, present photo (light overlay) — replace the url; keep the overlay gentle */
+    background-image:linear-gradient(rgba(4,18,34,.20),rgba(4,14,28,.40)), url(__BG__);
+    background-size:cover; }
   .slide.active{ display:block; }
-  /* optional hairline frame — delete if the design doesn't want it */
-  .slide.framed::after{ content:""; position:absolute; inset:11px; border:1.4px solid var(--line); pointer-events:none; }
-  /* text legibility over photos */
-  .shadowed{ text-shadow:0 1px 4px rgba(0,0,0,.6); }
-  /* --- HUD / navigation (leave as-is) --- */
-  #hud{ position:fixed; bottom:14px; left:50%; transform:translateX(-50%); display:flex; gap:14px;
-    align-items:center; font-family:var(--font-ui); font-size:13px; color:#cbd5e1;
-    background:rgba(15,23,42,.72); padding:8px 14px; border-radius:999px; backdrop-filter:blur(8px);
-    user-select:none; z-index:100; transition:opacity .35s; }
+  .slide::after{ content:""; position:absolute; inset:12px; border:1.5px solid var(--frame); pointer-events:none; }
+  /* text primitives — every token is white serif with a soft shadow for legibility */
+  .t,.sub,.ety,.lab,.hand,.body,.credit{ position:absolute; text-shadow:0 2px 7px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.4); }
+  .t{ font-weight:400; line-height:1.05; }         /* titles & big lines — size set inline */
+  .sub{ color:#eef4f8; } .ety{ font-style:italic; color:#e7eef4; } .body{ color:#f4f8fb; }
+  .lab{ line-height:1.18; }                          /* tilted curiosity-label: transform:rotate(±Ndeg) inline */
+  .hand{ line-height:1.22; color:#fff; }             /* handwritten-style note beside an arrow */
+  .credit{ font-family:system-ui,sans-serif; font-size:12.5px; color:#dbe6ee; opacity:.9; }
+  .bleed{ position:absolute; }                       /* image off the edge, no frame */
+  .framed-photo{ position:absolute; border:3px solid #fff; box-shadow:0 12px 34px rgba(0,0,0,.5); object-fit:cover; }
+  .draw{ position:absolute; inset:0; width:960px; height:540px; overflow:visible; pointer-events:none; }
+  .ghost{ position:absolute; font-family:var(--font); font-style:italic; line-height:.8; color:rgba(255,255,255,.10); }
+  /* minimal nav: hidden until the mouse moves — no progress bar, no persistent pill */
+  #hud{ position:fixed; bottom:16px; left:50%; transform:translateX(-50%); display:flex; gap:16px; align-items:center;
+    font-family:system-ui,sans-serif; font-size:13px; color:#cbd5e1; background:rgba(15,23,42,.55);
+    padding:7px 14px; border-radius:999px; opacity:0; transition:opacity .3s; z-index:100; }
   #hud button{ all:unset; cursor:pointer; padding:2px 8px; border-radius:6px; color:#e2e8f0; }
-  #hud button:hover{ background:rgba(255,255,255,.12); }
-  #count{ min-width:56px; text-align:center; font-variant-numeric:tabular-nums; }
-  #hint{ position:fixed; top:14px; left:50%; transform:translateX(-50%); font-family:var(--font-ui);
-    font-size:12px; color:#cbd5e1; background:rgba(15,23,42,.6); padding:6px 12px; border-radius:999px;
-    z-index:100; transition:opacity .5s; }
-  #progress{ position:fixed; top:0; left:0; height:3px; background:var(--accent); z-index:200; transition:width .25s ease; }
-  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
+  #count{ min-width:52px; text-align:center; }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
 </style>
-
-<div id="progress"></div>
-<div id="hint">← / → or Space · F fullscreen</div>
-<div id="stagewrap"><div id="stage">
+<div id="wrap"><div id="stage">
 __SLIDES__
 </div></div>
-<div id="hud">
-  <button id="prev">‹ Prev</button><span id="count">1 / 1</span>
-  <button id="next">Next ›</button><button id="fs">⛶</button>
-</div>
+<div id="hud"><button id="p">&lsaquo;</button><span id="count">1 / 1</span><button id="n">&rsaquo;</button></div>
 <script>
-  const stage=document.getElementById('stage');
-  const slides=[...document.querySelectorAll('.slide')];
-  const N=slides.length; let cur=0;
-  const countEl=document.getElementById('count'), prog=document.getElementById('progress');
-  function fit(){ stage.style.transform=`scale(${Math.min(innerWidth/960, innerHeight/540)})`; }
-  function show(i){ cur=Math.max(0,Math.min(N-1,i));
-    slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
-    countEl.textContent=`${cur+1} / ${N}`; prog.style.width=((cur+1)/N*100)+'%';
-    try{location.hash=cur+1;}catch(e){} }
-  const next=()=>show(cur+1), prev=()=>show(cur-1);
-  document.getElementById('next').onclick=next;
-  document.getElementById('prev').onclick=prev;
-  document.getElementById('fs').onclick=()=>{ if(!document.fullscreenElement)document.documentElement.requestFullscreen(); else document.exitFullscreen(); };
-  addEventListener('keydown',e=>{
-    if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();next();}
-    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}
-    else if(e.key==='Home')show(0); else if(e.key==='End')show(N-1);
-    else if(e.key==='f'||e.key==='F')document.getElementById('fs').click(); });
-  stage.addEventListener('click',e=>{ (e.clientX/innerWidth>0.5?next:prev)(); });
+  const st=document.getElementById('stage'), sl=[...document.querySelectorAll('.slide')], N=sl.length; let c=0;
+  const co=document.getElementById('count');
+  for(const s of sl) if(s.dataset.pos) s.style.backgroundPosition=s.dataset.pos;   // per-slide crop
+  function fit(){ st.style.transform=`scale(${Math.min(innerWidth/960, innerHeight/540)})`; }
+  function show(i){ c=Math.max(0,Math.min(N-1,i)); sl.forEach((s,k)=>s.classList.toggle('active',k===c));
+    co.textContent=`${c+1} / ${N}`; try{location.hash=c+1;}catch(e){} }
+  const nx=()=>show(c+1), pv=()=>show(c-1);
+  document.getElementById('n').onclick=nx; document.getElementById('p').onclick=pv;
+  addEventListener('keydown',e=>{ if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();nx();}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();pv();}
+    else if(e.key==='Home')show(0); else if(e.key==='End')show(N-1); });
+  st.addEventListener('click',e=>{ (e.clientX/innerWidth>0.5?nx:pv)(); });
   addEventListener('resize',fit);
-  setTimeout(()=>{const h=document.getElementById('hint'); if(h)h.style.opacity=0;},4500);
-  const hud=document.getElementById('hud'); let ht;
-  function poke(){ hud.style.opacity=.9; clearTimeout(ht); ht=setTimeout(()=>hud.style.opacity=0,2200);}
-  addEventListener('mousemove',poke); poke();
+  const hud=document.getElementById('hud'); let t;
+  addEventListener('mousemove',()=>{ hud.style.opacity=.85; clearTimeout(t); t=setTimeout(()=>hud.style.opacity=0,1600); });
   fit(); show((parseInt((location.hash||'').replace('#',''))||1)-1);
 </script>
