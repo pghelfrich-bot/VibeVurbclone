@@ -140,6 +140,7 @@ Read **`references/archetypes.md`** for the per-archetype CSS, and use the share
 - **Extreme whitespace.** The empty canvas is the design. Anchor content deliberately; never fill every corner.
 - **Tight palette.** ≤3 hues plus the subject accent. Pick neutrals with a hue bias toward the subject — never a default mid-grey. Design *one* look and commit (a deck is a single visual world; single-theme is correct — paint every color explicitly).
 - **Atmosphere, not flat.** A subtle gradient, grain, a photographic ground, or a hairline frame — give the surface depth. But decoration must never fight the content.
+- **Structure without boxes.** The single biggest AI-slop tell in a deck is the outlined, rounded-rectangle "card" repeated as the container for every group — matrix cells, stat tiles, comparison panels, step boxes. Editorial design separates content with **whitespace, hairline rules, type hierarchy, and color** instead. A 2×2 is a single hairline cross, not four bordered cards; a stat row is big numerals divided by thin vertical rules, not tiles; a comparison is two columns split by one hairline, with distinct labels; a step flow is accent numerals and arrows on open space. A border is earned only when a group genuinely must read as a discrete object (and a *photo* keeps its frame — a matted photo is not a box). Reach for a faint background *tint* (no border) before you reach for an outline, and never let the same card treatment repeat across slides.
 - **Type pairing.** A characteristic display face + a readable companion, grounded in the subject (link Google Fonts, or embed). Avoid the AI-default faces (Inter/Roboto/Poppins as display).
 
 ### → Motion (optional, restrained)
@@ -173,7 +174,7 @@ If motion is wanted, keep it to per-slide *build* and *transition*: a staggered 
 
 ### Rhythm & Anti-Slop Diff
 - No adjacent slides share a layout; breaths are present.
-- **None of these slop patterns appear:** title-plus-bullets on every slide · a wall of 6+ bullets · body text shrunk to fit · clip-art or emoji icons · three equal cards · everything centered every slide · reading a source paragraph verbatim onto a slide · a decorative background that says nothing about the subject.
+- **None of these slop patterns appear:** title-plus-bullets on every slide · a wall of 6+ bullets · body text shrunk to fit · clip-art or emoji icons · three equal cards · **the same outlined rounded-rectangle "card" repeated as the container across slides** (structure with whitespace + hairlines instead) · everything centered every slide · reading a source paragraph verbatim onto a slide · a decorative background that says nothing about the subject.
 
 ### Content Diff
 - No placeholder text, no AI clichés ("Elevate", "Seamless", "Unleash", "Delve").
@@ -191,6 +192,7 @@ Fix every FAIL, re-render, re-check. Then publish as an Artifact and hand over t
 > **Honor the outline.** The author's structure, order, and emphasis are the spec. Translate, don't summarize.
 > **Design from the subject.** The distinctive look comes from the subject's own world, not a template.
 > **Show, don't tell.** A figure, a number, a diagram beats a sentence describing it.
+> **Structure with space, not boxes.** Whitespace, a hairline rule, and type hierarchy separate content; a repeated bordered card is the slop tell. Borders are earned, not the default.
 > **Vary the rhythm.** Alternate archetype, density, and scale. Kill the third list.
 > **QA by eye.** Render every slide and look. The collision you didn't see is the one the audience will.
 

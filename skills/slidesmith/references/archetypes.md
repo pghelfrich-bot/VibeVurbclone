@@ -9,14 +9,18 @@ Shared helpers you'll reuse:
 ```css
 .eyebrow{ font-family:var(--font-ui); font-size:15px; letter-spacing:.22em;
   text-transform:uppercase; color:var(--accent); font-weight:700; }
-.kicker-line{ position:absolute; bottom:30px; left:0; right:0; text-align:center;
-  font-weight:700; font-size:28px; padding:0 60px; }        /* the one takeaway */
-.panel{ background:var(--panel); border:1.4px solid var(--line); border-radius:10px;
-  backdrop-filter:blur(2px); }
+.kicker-line{ position:absolute; bottom:32px; left:0; right:0; text-align:center;
+  font-weight:700; font-size:25px; padding:0 70px; }        /* the one takeaway, ONE line */
+/* Structure with hairlines + whitespace, NOT bordered cards (see the anti-slop rule). */
+.rule-v{ border-left:1px solid rgba(255,255,255,.16); }     /* divide two columns */
+.rule-t{ border-top:1px solid rgba(255,255,255,.15); }      /* divide stacked rows */
+.tint  { background:rgba(255,255,255,.04); }                /* faint emphasis, no border */
 .figure{ border:2.5px solid #fff; border-radius:3px; box-shadow:0 10px 34px rgba(0,0,0,.55);
-  object-fit:cover; }
+  object-fit:cover; }                                        /* a PHOTO frame is fine */
 ```
-Every text element that sits over a photo gets `class="shadowed"`.
+Every text element over a photo gets `class="shadowed"`. **Do not** wrap content groups in
+outlined rounded rectangles — that repeated card is the deck's #1 slop tell. Separate with the
+hairlines and whitespace above; earn a border only when a group must read as a discrete object.
 
 ---
 
@@ -63,23 +67,28 @@ The image is the slide; text is a minimal overlay.
 ```
 
 ## 5. Two-Up  *(contrast / vs)*
-Two panels in deliberate tension. If one side dominates the argument, make it wider — do not force 50/50.
+Two columns held apart by whitespace and a single hairline — **no bordered panels**. If one
+side dominates the argument, make it wider; do not force 50/50.
 ```html
-<div style="position:absolute;left:60px;right:60px;top:150px;display:flex;gap:22px">
-  <div class="panel" style="flex:1;padding:20px"><div class="eyebrow">Specialist</div>
-    <div style="font-size:23px;line-height:1.35;margin-top:8px">Cuckoo forges the host's egg exactly.</div></div>
-  <div class="panel" style="flex:1;padding:20px;border-color:var(--accent)"><div class="eyebrow">Generalist</div>
-    <div style="font-size:23px;line-height:1.35;margin-top:8px">Cowbird mimics no one and out-begs the brood.</div></div>
+<div style="position:absolute;left:62px;right:62px;top:170px;display:flex">
+  <div style="flex:1;padding-right:30px"><div class="eyebrow">Specialist</div>
+    <div class="shadowed" style="font-size:24px;line-height:1.4;margin-top:12px">Cuckoo forges the host's egg exactly.</div></div>
+  <div class="rule-v" style="flex:1;padding-left:30px"><div class="eyebrow">Generalist</div>
+    <div class="shadowed" style="font-size:24px;line-height:1.4;margin-top:12px">Cowbird mimics no one and out-begs the brood.</div></div>
 </div>
 ```
-Color the two labels differently (e.g. host vs parasite) so the axis of contrast reads instantly.
+Color the two labels differently so the axis of contrast reads instantly. For a good-vs-bad
+comparison, mark each column with a thin **colored top-rule** (`border-top:2px solid <hue>`) and a
+matching label color — a semantic accent, never a full colored box.
 
 ## 6. Stat  *(monumental numbers)*
 One to four figures as the biggest thing on the slide; tiny labels; lots of air.
+Numbers divided by thin vertical hairlines — **never boxed in tiles**.
 ```css
-.statrow{ position:absolute;left:56px;right:56px;top:190px;display:flex;gap:14px }
-.stat{ flex:1;text-align:center;min-height:150px;display:flex;flex-direction:column;
-  align-items:center;justify-content:center }
+.statrow{ position:absolute;left:56px;right:56px;top:190px;display:flex }  /* no gap: rules divide */
+.stat{ flex:1;text-align:center;min-height:120px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:8px 14px }
+.stat + .stat{ border-left:1px solid rgba(255,255,255,.16) }   /* the divider */
 .sv{ font-size:44px;font-weight:700;color:var(--accent);line-height:1.05;white-space:nowrap;
   font-variant-numeric:tabular-nums }
 .sl{ font-family:var(--font-ui);font-size:17px;line-height:1.25;color:var(--ink-soft);margin-top:9px }
@@ -99,16 +108,18 @@ anti-slop move, because it replaces a paragraph with a picture. Draw the real re
 Keep strokes on `--line`, text in `--ink`; size the SVG to the stage with `viewBox="0 0 960 540"`.
 
 ## 9. Process  *(ordered steps)*
-Numbered steps connected by a line or arrows. Use when order carries meaning.
+Accent numerals, headings, and arrows on open space — **no box per step**. Use when order
+carries meaning. (For a vertical *ladder*, stack the steps and divide them with `.rule-t`
+instead of boxing each rung.)
 ```html
-<div style="position:absolute;left:56px;right:56px;top:150px;display:flex;gap:8px">
-  <div class="panel" style="flex:1;padding:18px"><div style="width:40px;height:40px;border-radius:50%;
+<div style="position:absolute;left:56px;right:56px;top:150px;display:flex">
+  <div style="flex:1;padding:0 18px"><div style="width:40px;height:40px;border-radius:50%;
     background:var(--accent);color:#10233a;font-family:var(--font-ui);font-weight:700;font-size:22px;
     display:flex;align-items:center;justify-content:center;margin-bottom:12px">1</div>
-    <div style="font-size:24px;font-weight:700;margin-bottom:8px">Step name</div>
-    <div style="font-size:19px;line-height:1.34;color:var(--ink-soft)">One line of detail.</div></div>
+    <div class="shadowed" style="font-size:24px;font-weight:700;margin-bottom:8px">Step name</div>
+    <div class="shadowed" style="font-size:19px;line-height:1.34;color:var(--ink-soft)">One line of detail.</div></div>
   <div style="align-self:center;font-size:40px;color:var(--accent)">→</div>
-  <div class="panel" style="flex:1;padding:18px">…step 2…</div>
+  <div style="flex:1;padding:0 18px">…step 2…</div>
 </div>
 ```
 
@@ -122,8 +133,10 @@ One quotation, large, attributed. The source is the slide.
 ```
 
 ## 11. Structured List  *(bullets done right — ≤4 items)*
-Not a bulleted paragraph dump. Each item is a row/card: a bold label + one line. If you
-have >4 items or multi-line items, switch to two slides or a Matrix.
+Not a bulleted paragraph dump, and not a stack of cards. Each item is one line: a small accent
+marker, a bold label, one line of explanation — separated by generous vertical space (or a
+`.rule-t` hairline between rows). If you have >4 items or multi-line items, switch to two slides
+or a Matrix.
 ```html
 <ul style="position:absolute;left:62px;top:168px;width:850px;list-style:none">
   <li style="font-size:28px;line-height:1.4;margin-bottom:17px;padding-left:30px;position:relative">
@@ -143,13 +156,21 @@ consecutive Split slides so they don't read as a template.
 ```
 
 ## 13. Matrix  *(2×2 typology)*
-Two axes, four quadrants, one highlighted. Great when the author's content is a classification.
+Two axes, four quadrants defined by **a single hairline cross** — not four bordered cards.
+Highlight the key quadrant with a faint `.tint` (no border) and an accent label; dim the empty
+one with `opacity`. Great when the author's content is a classification.
+```css
+.matrix{ position:relative }
+.matrix::before{ content:"";position:absolute;left:50%;top:6px;bottom:6px;width:1px;background:rgba(255,255,255,.18) }
+.matrix::after { content:"";position:absolute;top:50%;left:6px;right:6px;height:1px;background:rgba(255,255,255,.18) }
+.q{ padding:16px 26px } .q.hot{ background:rgba(255,255,255,.05) } .q.dim{ opacity:.5 }
+```
 ```html
-<div style="position:absolute;left:210px;top:150px;width:700px;height:300px;display:grid;
-  grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px">
-  <div class="panel" style="padding:14px 16px"><div class="eyebrow">Axis A · Axis B</div>
-    <div style="font-size:19px;line-height:1.32;margin-top:7px">cell text</div></div>
-  <!-- 4 cells; give the important quadrant border-color:var(--accent) and a warm tint -->
+<div class="matrix" style="position:absolute;left:210px;top:150px;width:700px;height:300px;
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">
+  <div class="q"><div class="eyebrow">Axis A · Axis B</div>
+    <div class="shadowed" style="font-size:20px;line-height:1.34;margin-top:8px">cell text</div></div>
+  <!-- 4 cells: add class "hot" to the key quadrant, "dim" to an empty one -->
 </div>
 <!-- label the two column headers above, and rotate two row headers down the left edge -->
 ```
