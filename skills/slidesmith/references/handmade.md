@@ -21,12 +21,16 @@ that quality. **Treat it as the default look**; fall back to the gridded archety
 3. **Image-led, images bleeding.** Where a real photo/figure exists, make it big and let
    it **bleed off an edge** or sit **taped at a slight tilt** (a 2–4° rotate + white
    border + shadow). The picture is the slide; text labels orbit it.
-4. **Text as tilted labels, placed freely.** Instead of a paragraph, scatter 2–3 short
-   **curiosity-labels** at gentle angles near what they describe ("she's counting",
-   "it fools no one"). Vary rotation and position; never grid them.
-5. **Hand-drawn marks.** Connect and annotate with **rough, marker-like arrows and
-   rules** (the `#rough` SVG filter below), not tidy CSS borders. A hand-drawn arrow
-   from a note to the thing it points at reads instantly as human.
+4. **Text as free-placed labels — upright.** Instead of a paragraph, place 2–3 short
+   **curiosity-labels** near what they describe ("she's counting"). Vary their position
+   and size to break the grid, but keep every line **upright**. Tilting/rotating text
+   (and tilting the photos) reads as a gimmick, not a hand — it was tried and cut.
+5. **Connect sparingly, and cleanly.** Prefer whitespace and proximity to any drawn
+   connector. Where a flow genuinely needs one (a → b → c), use a **plain typographic
+   arrow glyph** (`&rarr;`), upright, in muted white. **Do not** use faux-hand-drawn /
+   roughened SVG strokes — they render as broken scribbles, not charm. Put a note
+   *beside* the thing it refers to (a caption under a photo) rather than drawing a line
+   to it.
 6. **A conversational voice + a signature motif.** Talk to the room ("So why doesn't
    everyone do it?", "…and they never notice."). Carry one recurring scholarly motif —
    an **etymology** line, a Latin binomial, a repeated question — as the deck's fingerprint.
@@ -37,35 +41,34 @@ that quality. **Treat it as the default look**; fall back to the gridded archety
 
 ## The devices (drop-in)
 
-Put this filter once near the top of the page:
-```html
-<svg width="0" height="0" style="position:absolute"><defs>
-  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter></defs></svg>
-```
-Hand-drawn arrow / rule (a cubic path through the `#rough` filter). Coordinates are in the
-960×540 stage; end near the thing you point at:
-```html
-<svg class="draw" viewBox="0 0 960 540"><path d="M 626 214 C 690 244, 720 262, 748 292"
-  fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" filter="url(#rough)"/></svg>
-```
-The type + image classes:
+Everything is upright white serif on the photo — no rotation, no SVG scribbles.
 ```css
-.t,.sub,.ety,.lab,.hand,.body,.credit{ position:absolute;
+.t,.sub,.ety,.lab,.body,.credit{ position:absolute;
   text-shadow:0 2px 7px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.4); }   /* legible on photo */
-.t{ font-family:var(--font); font-weight:400; line-height:1.05; }    /* any size, set inline */
+.t{ font-family:var(--font); font-weight:400; line-height:1.05; }    /* titles & big lines — size inline */
 .ety{ font-style:italic; }                     /* the etymology / motif line */
-.lab{ line-height:1.18; }                      /* a tilted curiosity-label: transform:rotate(±Ndeg) inline */
-.hand{ line-height:1.22; }                      /* a handwritten-style note beside an arrow */
+.lab{ line-height:1.18; }                      /* a free-placed label — upright, position set inline */
+.body{ line-height:1.4; }                       /* a short block of running text */
+.credit{ font-family:system-ui,sans-serif; font-size:13px; opacity:.9; }  /* a caption under a photo */
 .bleed{ position:absolute; }                    /* image off the edge — negative left/right, no border */
 .framed-photo{ position:absolute; border:3px solid #fff; box-shadow:0 12px 34px rgba(0,0,0,.5);
-  object-fit:cover; }                           /* a taped photo — add transform:rotate(±Ndeg) inline */
-.draw{ position:absolute; inset:0; width:960px; height:540px; overflow:visible; pointer-events:none; }
+  object-fit:cover; }                           /* a straight framed photo — no tilt */
 .ghost{ position:absolute; font-family:var(--font); font-style:italic; line-height:.8;
   color:rgba(255,255,255,.10); }                /* a giant faint part-numeral on a divider */
 ```
+A flow connector, when one genuinely helps, is just a glyph between blocks:
+```html
+<div class="t" style="left:305px;top:212px;font-size:40px;color:#dfe8ef">&rarr;</div>
+```
 Per-slide background crop (variety from one photo): give each `<section>` a `data-pos`
 (`"center 30%"`, `"left 45%"`, …) and `s.style.backgroundPosition = s.dataset.pos`.
+
+## Question transition slides (pacing)
+Between major sections, drop in a **full-screen question** — the actual question a student
+would ask next ("If a parasite's egg is this costly… why don't hosts just throw it out?").
+It hands the audience a hook the next section answers, and it breaks the rhythm like a
+divider. One big serif question, one small italic teaser under it, nothing else. Use two or
+three across a lecture, placed at the real hinges (before a new mechanism, before the stakes).
 
 ## Reworking the gridded archetypes, handmade
 

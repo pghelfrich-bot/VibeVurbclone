@@ -14,7 +14,7 @@ description: Awwwards-tier slide deck pipeline. Builds beautiful, non-formulaic 
 
 **Why decks come out formulaic (the failure this skill exists to prevent):** the model reaches for one default layout — a title with a bulleted list — and repeats it on every slide, loosely paraphrasing the source instead of honoring the author's actual structure and emphasis. Two disciplines fix that: **archetype variety** (Phase 3) and **outline fidelity** (Phase 1). Do not skip either.
 
-**The aesthetic default is *handmade*, not templated.** The deepest slop tell is not any one slide — it's the *system*: the same eyebrow label, bottom takeaway bar, progress bar, and single accent colour repeating on every slide. Real decks have no such scaffolding; each slide is composed by hand. So the default look is **white serif on photography, image-led, with hand-drawn arrows, tilted labels, and a conversational voice — and none of the template chrome.** Read **`references/handmade.md`** and build on the handmade `scripts/deck_engine.html`. Use the gridded archetypes only for decks that explicitly want a formal/corporate restraint.
+**The aesthetic default is *handmade*, not templated.** The deepest slop tell is not any one slide — it's the *system*: the same eyebrow label, bottom takeaway bar, progress bar, and single accent colour repeating on every slide. Real decks have no such scaffolding; each slide is composed by hand. So the default look is **upright white serif on photography, image-led, with a conversational voice and full-screen question slides pacing the sections — and none of the template chrome.** (No tilted text, no faux-hand-drawn arrows — both were tried and cut as gimmicks; connect with a plain `→` glyph only when a flow needs it.) Read **`references/handmade.md`** and build on the handmade `scripts/deck_engine.html`. Use the gridded archetypes only for decks that explicitly want a formal/corporate restraint.
 
 ```
 OUTLINE/BRIEF IN
@@ -196,7 +196,7 @@ Fix every FAIL, re-render, re-check. Then publish as an Artifact and hand over t
 > **Design from the subject.** The distinctive look comes from the subject's own world, not a template.
 > **Show, don't tell.** A figure, a number, a diagram beats a sentence describing it.
 > **Structure with space, not boxes.** Whitespace, a hairline rule, and type hierarchy separate content; a repeated bordered card is the slop tell. Borders are earned, not the default.
-> **Escape the template.** The system is the slop — drop the eyebrows, the bottom bar, the progress chrome, the accent-on-everything. Default to a handmade look: white serif on photography, image-led, hand-drawn marks, tilted labels, a conversational voice, each slide composed by hand (`references/handmade.md`).
+> **Escape the template.** The system is the slop — drop the eyebrows, the bottom bar, the progress chrome, the accent-on-everything. Default to a handmade look: upright white serif on photography, image-led, a conversational voice, question slides between sections, each slide composed by hand (`references/handmade.md`). No tilt, no faux-hand-drawn strokes.
 > **Vary the rhythm.** Alternate archetype, density, and scale. Kill the third list.
 > **QA by eye.** Render every slide and look. The collision you didn't see is the one the audience will.
 

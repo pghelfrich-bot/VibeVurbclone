@@ -8,15 +8,14 @@
     2. Set --font and a bright photo background on .slide (or per-slide, see below).
     3. Replace __SLIDES__ with <section class="slide" data-pos="center 40%">…</section>.
        Give each slide a data-pos so the one photo crops differently slide to slide.
-    4. Compose each slide by hand: .t (serif, any size), .lab (tilted label),
-       .hand (note by an arrow), .framed-photo / .bleed (image), .ghost (divider numeral),
-       and hand-drawn arrows/rules via the #rough filter. No eyebrows, no bottom-bar,
-       no accent-on-everything. Colour comes from the images.
+    4. Compose each slide by hand, all UPRIGHT: .t (serif, any size), .lab (free-placed
+       label), .body (short text), .framed-photo / .bleed (image), .credit (caption),
+       .ghost (divider numeral). Connect with a plain &rarr; glyph only when a flow needs it.
+       No eyebrows, no bottom-bar, no accent-on-everything, no tilt, no faux-hand-drawn
+       strokes. Colour comes from the images. Drop full-screen QUESTION slides between
+       sections to pace a lecture (references/handmade.md).
   For a deliberately formal/gridded deck instead, see references/archetypes.md.
 -->
-<svg width="0" height="0" style="position:absolute"><defs>
-  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter></defs></svg>
 <style>
   :root{
     --font:"Times New Roman", Georgia, serif;   /* one serif — swap for the subject's face */
@@ -34,16 +33,14 @@
     background-size:cover; }
   .slide.active{ display:block; }
   .slide::after{ content:""; position:absolute; inset:12px; border:1.5px solid var(--frame); pointer-events:none; }
-  /* text primitives — every token is white serif with a soft shadow for legibility */
-  .t,.sub,.ety,.lab,.hand,.body,.credit{ position:absolute; text-shadow:0 2px 7px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.4); }
+  /* text primitives — every token is UPRIGHT white serif with a soft shadow for legibility */
+  .t,.sub,.ety,.lab,.body,.credit{ position:absolute; text-shadow:0 2px 7px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.4); }
   .t{ font-weight:400; line-height:1.05; }         /* titles & big lines — size set inline */
-  .sub{ color:#eef4f8; } .ety{ font-style:italic; color:#e7eef4; } .body{ color:#f4f8fb; }
-  .lab{ line-height:1.18; }                          /* tilted curiosity-label: transform:rotate(±Ndeg) inline */
-  .hand{ line-height:1.22; color:#fff; }             /* handwritten-style note beside an arrow */
-  .credit{ font-family:system-ui,sans-serif; font-size:12.5px; color:#dbe6ee; opacity:.9; }
+  .sub{ color:#eef4f8; } .ety{ font-style:italic; color:#e7eef4; } .body{ color:#f4f8fb; line-height:1.4; }
+  .lab{ line-height:1.18; }                          /* free-placed label — upright, position set inline */
+  .credit{ font-family:system-ui,sans-serif; font-size:12.5px; color:#dbe6ee; opacity:.9; }  /* caption under a photo */
   .bleed{ position:absolute; }                       /* image off the edge, no frame */
-  .framed-photo{ position:absolute; border:3px solid #fff; box-shadow:0 12px 34px rgba(0,0,0,.5); object-fit:cover; }
-  .draw{ position:absolute; inset:0; width:960px; height:540px; overflow:visible; pointer-events:none; }
+  .framed-photo{ position:absolute; border:3px solid #fff; box-shadow:0 12px 34px rgba(0,0,0,.5); object-fit:cover; }  /* straight, no tilt */
   .ghost{ position:absolute; font-family:var(--font); font-style:italic; line-height:.8; color:rgba(255,255,255,.10); }
   /* minimal nav: hidden until the mouse moves — no progress bar, no persistent pill */
   #hud{ position:fixed; bottom:16px; left:50%; transform:translateX(-50%); display:flex; gap:16px; align-items:center;
